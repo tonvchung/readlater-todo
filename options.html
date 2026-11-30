@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings · ReadLater-Todo</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      max-width: 600px; margin: 0 auto; padding: 28px 20px 40px;
+      font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      font-size: 14px; color: #3c5048; background: #f6faf8;
+    }
+    h1 { font-size: 20px; color: #438a70; margin-bottom: 20px; }
+    section {
+      background: #fff; border: 1px solid #e5eee9; border-radius: 14px;
+      padding: 18px; margin-bottom: 16px;
+    }
+    h2 { font-size: 15px; margin-bottom: 6px; }
+    .desc { font-size: 12px; color: #68877a; line-height: 1.7; margin-bottom: 12px; }
+    label.row {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 0; cursor: pointer; user-select: none;
+    }
+    label.row + label.row { border-top: 1px dashed #eef2ef; }
+    input[type="checkbox"] { width: 17px; height: 17px; accent-color: #6ebea0; cursor: pointer; }
+    input:disabled, button:disabled { opacity: .55; cursor: wait; }
+    .row-text { flex: 1; }
+    .row-text small { display: block; color: #68877a; font-size: 12px; margin-top: 4px; line-height: 1.6; }
+    .hotkey-row { display: flex; gap: 8px; align-items: center; }
+    #hotkey-input {
+      flex: 1; min-width: 0; padding: 9px 12px; border: 1px solid #e5eee9; border-radius: 8px;
+      outline: none; font-size: 13px; font-family: inherit; background: #f6faf8;
+      color: #3c5048; cursor: pointer;
+    }
+    #hotkey-input:focus { border-color: #6ebea0; box-shadow: 0 0 0 3px rgba(110,190,160,.14); }
+    button.act {
+      padding: 9px 16px; border: none; border-radius: 8px; background: #6ebea0;
+      color: #fff; font-size: 13px; cursor: pointer; white-space: nowrap;
+    }
+    button.act:hover { opacity: .9; }
+    .hotkey-tip { font-size: 12px; color: #68877a; margin-top: 10px; line-height: 1.7; word-break: break-all; }
+    .hotkey-tip a { color: #438a70; }
+    .about-line { display: flex; padding: 7px 0; font-size: 13px; gap: 8px; }
+    .about-line + .about-line { border-top: 1px dashed #eef2ef; }
+    .about-line .k { width: 90px; color: #68877a; flex-shrink: 0; }
+    .about-line a { color: #438a70; word-break: break-all; }
+    @media (max-width: 420px) { .hotkey-row { align-items: stretch; flex-direction: column; } }
+  </style>
+</head>
+<body>
+  <h1 data-i18n="optTitle">⚙ 设置 · 稍后看-待办</h1>
+
+  <section>
+    <h2 data-i18n="secHotkey">快捷键</h2>
+    <div class="desc" data-i18n="hotkeyDesc">使用快捷键快速打开侧边栏（默认 Alt+Shift+R）</div>
+    <div class="hotkey-row">
+      <input id="hotkey-input" type="text" readonly data-i18n-title="btnOpenShortcuts" title="设置快捷键" aria-label="当前快捷键">
+      <button id="btn-open-shortcuts" class="act" data-i18n="btnOpenShortcuts">设置快捷键</button>
+    </div>
+    <div class="hotkey-tip">
+      <span data-i18n="hotkeyTip1">在浏览器原生页面修改：</span>
+      <a href="#" id="link-shortcuts">chrome://extensions/shortcuts</a><br>
+      <span data-i18n="hotkeyTip3">快捷键由浏览器统一校验，可避免扩展误报占用或覆盖冲突。</span>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-i18n="secData">数据与同步</h2>
+    <label class="row">
+      <input id="opt-sync" type="checkbox">
+      <span class="row-text"><span data-i18n="optSyncTitle">启用云同步</span>
+        <small data-i18n="optSyncDesc">数据通过浏览器账号同步。关闭后数据仅保存在本机；完整写入目标区域后才切换，失败不会改变当前设置。</small>
+      </span>
+    </label>
+    <label class="row">
+      <input id="opt-autoclean" type="checkbox">
+      <span class="row-text"><span data-i18n="optCleanTitle">空间不足时自动清理</span>
+        <small data-i18n="optCleanDesc">写入遇到同步配额不足时，按完成时间从最早开始删除「已完成」记录，直到能够保存。</small>
+      </span>
+    </label>
+  </section>
+
+  <section>
+    <h2 data-i18n="secAbout">关于</h2>
+    <div class="about-line"><span class="k" data-i18n="kName">名称</span><span id="about-name"></span></div>
+    <div class="about-line"><span class="k" data-i18n="kVersion">版本</span><span id="about-version"></span></div>
+    <div class="about-line"><span class="k" data-i18n="kDesc">简介</span><span id="about-desc"></span></div>
+    <div class="about-line"><span class="k" data-i18n="kAuthor">作者主页</span><a id="about-author" href="https://tonv.cc" target="_blank">tonv.cc</a></div>
+  </section>
+
+  <script src="storage.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

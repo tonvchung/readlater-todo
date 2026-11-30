@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>稍后看-待办</title>
+  <link rel="stylesheet" href="popup.css">
+  <style>
+    body {
+      position: fixed; inset: 0; width: 100%; min-height: 0; max-height: none;
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .add-row, .search-row, .tag-filters, .panel-footer { flex-shrink: 0; }
+    #item-list { flex: 1; min-height: 0; overflow-y: auto; padding-bottom: 32px; }
+    #empty { flex-shrink: 0; padding: 24px 16px; }
+    #btn-top { bottom: 72px; }
+  </style>
+</head>
+<body>
+  <div class="add-row">
+    <input id="input-todo" type="text" data-i18n-ph="phAddTodo" data-i18n-aria="phAddTodo" placeholder="输入待办内容，回车添加…" maxlength="200">
+  </div>
+  <div class="search-row">
+    <input id="input-search" type="search" data-i18n-ph="phSearch" data-i18n-aria="phSearch" placeholder="搜索标题 / 内容…">
+  </div>
+  <div id="tag-filters" class="tag-filters" aria-label="标签筛选"></div>
+
+  <ul id="item-list" class="item-list" aria-live="polite"></ul>
+  <div id="empty" class="empty" data-i18n="emptyList">空空如也，用右键收藏点什么吧～</div>
+  <button id="btn-top" type="button" data-i18n-title="btnTop" data-i18n-aria="btnTop" title="回到顶部" hidden>↑</button>
+
+  <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-text" tabindex="-1">
+    <div class="modal-box">
+      <div id="modal-text"></div>
+      <input id="modal-input" type="text" maxlength="20" hidden>
+      <div class="modal-btns">
+        <button id="modal-cancel" type="button">取消</button>
+        <button id="modal-ok" type="button">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="tag-panel" class="tag-panel hidden" role="dialog" aria-modal="true" aria-labelledby="tag-panel-title">
+    <div class="tag-panel-inner">
+      <h3 id="tag-panel-title" data-i18n="panelAddTagTitle">添加标签</h3>
+      <div class="custom-tag-row">
+        <input id="input-new-tag" type="text" data-i18n-ph="phNewTag" data-i18n-aria="phNewTag" placeholder="新标签名" maxlength="20">
+        <button id="btn-add-tag" type="button" data-i18n="btnAdd">添加</button>
+      </div>
+      <div id="custom-tags" class="custom-tags"></div>
+      <button id="btn-close-tag-panel" type="button" class="link-btn" data-i18n="btnDone">完成</button>
+    </div>
+  </div>
+
+  <footer class="panel-footer">
+    <span id="sync-status" class="sync-status" role="status">…</span>
+    <button id="btn-sync" type="button" data-i18n="btnSync" data-i18n-title="btnSyncTitle" title="手动触发同步">同步</button>
+    <button id="btn-export" type="button" data-i18n="btnExport" data-i18n-title="titleExport" title="导出 JSON 备份">导出</button>
+    <button id="btn-import" type="button" data-i18n="btnImport" data-i18n-title="titleImport" title="导入 JSON 备份">导入</button>
+    <input type="file" id="file-import" accept="application/json,.json" hidden>
+  </footer>
+
+  <script src="storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
