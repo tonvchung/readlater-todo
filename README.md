@@ -11,7 +11,9 @@
     <a href="https://microsoftedge.microsoft.com/addons/detail/admenphfgjkbnlffpndblmfiihnjfgdm">
       <img src="https://img.shields.io/badge/Microsoft_Edge-扩展商店-0078D7?logo=microsoftedge&logoColor=white" alt="Microsoft Edge 扩展商店">
     </a>
-    <img src="https://img.shields.io/badge/Chrome_Web_Store-审核中-lightgrey?logo=googlechrome&logoColor=white" alt="Chrome Web Store 审核中">
+    <a href="https://chromewebstore.google.com/detail/%E7%A8%8D%E5%90%8E%E7%9C%8B-%E5%BE%85%E5%8A%9E/iidcponojnialninegbjioafhhilgkka">
+      <img src="https://img.shields.io/badge/Chrome_Web_Store-扩展商店-4285F4?logo=googlechrome&logoColor=white" alt="Chrome Web Store">
+    </a>
     <a href="https://github.com/tonvchung/readlater-todo/blob/main/LICENSE">
       <img src="https://img.shields.io/badge/License-MIT-green.svg" alt="MIT License">
     </a>
@@ -38,7 +40,7 @@
 ### 方式一：从扩展商店安装（推荐）
 
 - **Microsoft Edge**：打开 [稍后看-待办 - Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/admenphfgjkbnlffpndblmfiihnjfgdm)，点击 **获取**。
-- **Google Chrome**：Chrome Web Store 版本正在审核中。
+- **Google Chrome**：打开 [稍后看-待办 - Chrome Web Store](https://chromewebstore.google.com/detail/%E7%A8%8D%E5%90%8E%E7%9C%8B-%E5%BE%85%E5%8A%9E/iidcponojnialninegbjioafhhilgkka)，点击 **添加至 Chrome**。
 
 安装完成后，点击浏览器工具栏中的扩展图标即可打开侧边栏。
 
